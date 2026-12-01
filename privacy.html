@@ -9,26 +9,62 @@
   body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif; max-width: 42rem; margin: 2.5rem auto; padding: 0 1.25rem; }
   h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
   h2 { font-size: 1.15rem; margin-top: 2rem; }
+  h3 { font-size: 1rem; margin-top: 1.4rem; }
   .date { color: GrayText; margin-top: 0; }
   li { margin: 0.35rem 0; }
 </style>
 </head>
 <body>
 <h1>zPolicy Wizard: Privacy</h1>
-<p class="date">Effective November 27, 2026</p>
+<p class="date">Effective December 1, 2026</p>
 
-<p>zPolicy Wizard runs on your Mac or PC and configures your Zscaler tenant through Zscaler OneAPI. It has no account of its own, no ads, no analytics and no tracking. It never sends anything to us, and we don't collect any data about you.</p>
+<p>zPolicy Wizard runs on your Mac or PC and configures your Zscaler tenant through Zscaler OneAPI. It has no account of its own, no ads, no analytics and no tracking. It never sends anything to us, and we don't collect any data about you. We get something from you only when you email us, such as a report of AI content (below).</p>
 
 <h2>Your Zscaler credentials</h2>
 <ul>
   <li>The OneAPI client ID and secret you enter are sent only to your tenant's Zscaler sign-in service, to get a token for Zscaler's API. The token is kept in memory only.</li>
-  <li>If you choose to remember it, the client secret is saved in the macOS Keychain or Windows Credential Manager on your computer. It's never written to a file, a log or an export.</li>
+  <li>The Endpoint AI Security API credential you enter on the Connect page is sent only to the Endpoint AI Security API address you enter.</li>
+  <li>If you choose to remember them, the secrets are saved in the macOS Keychain or Windows Credential Manager on your computer. They're never written to a file, a log or an export.</li>
 </ul>
 
 <h2>Your tenant's data</h2>
 <ul>
-  <li>What the app reads from and writes to your tenant goes only between your computer and Zscaler.</li>
-  <li>Run records (what each change did, so it can be undone), POVs, settings and the files you save stay on your computer, in the app's data folder: <code>~/Library/Application Support/zPolicy Wizard</code> on the Mac and <code>%LOCALAPPDATA%\zPolicy Wizard</code> on Windows. Delete that folder, or the app, and they're gone.</li>
+  <li>What the app reads from and writes to your Zscaler and Endpoint AI Security tenants goes only between your computer and Zscaler, except what you choose to send to an AI service (below).</li>
+  <li>Run records (what each change did, so it can be undone), POVs, settings, Tenant Analyzer's runs and the findings you accept, Config Drift's saved reads and the files you save stay on your computer, in the app's data folder: <code>~/Library/Application Support/zPolicy Wizard</code> on the Mac and <code>%LOCALAPPDATA%\zPolicy Wizard</code> on Windows. Delete that folder, or the app, and they're gone.</li>
+  <li>Config Drift keeps the newest 20 reads of an Endpoint AI Security tenant. Their free text, such as descriptions and messages, is kept only as a length and a fingerprint, never as written.</li>
+</ul>
+
+<h2>AI assistance (optional)</h2>
+<p>AI is off until you choose a service in Settings › AI, and you can turn it off again there (<strong>None</strong>). You choose where requests go: a model server on your computer (such as Ollama or LM Studio), a server you name (OpenAI-compatible, such as LiteLLM), OpenAI, Anthropic, your Azure OpenAI resource, or, on Windows, GitHub Copilot. Only what you ask for is sent, and only to the service you chose.</p>
+
+<h3>What's sent, and when</h3>
+<ul>
+  <li><strong>Help's AI search</strong> sends your question, the parts of the app's Help, Guide and policy content that match it, and the conversation so far, when you press Ask. Nothing from a tenant.</li>
+  <li><strong>Explanations</strong> (Explain on a dry run, Config Drift, a Simulator result, Tenant Analyzer's findings, a POV summary and the change summary) send what's on that page, with your tenant's own names, groups, locations, rules, addresses and domains replaced by placeholders. A POV summary sends your own notes as you wrote them; the change summary sends object names and settings' values as they are.</li>
+  <li><strong>Log, packet capture and PAC file explanations</strong> send what the app found in the file, with host names and addresses, after a warning; passwords, tokens and other credentials are taken out. The file itself is never sent.</li>
+  <li>Every explanation shows you the exact request first, with what was taken out highlighted, and sends it only when you press <strong>Send</strong>. <strong>Don't Send</strong> sends nothing.</li>
+  <li>Your tenant's name, IDs and credentials, and whole run records and POV files, are never sent.</li>
+  <li>To check the connection, with nothing of yours in it: <strong>Test</strong> asks the service which models it has, <strong>Verify</strong> sends the model the message "Reply with the single word OK.", and with GitHub Copilot the app first asks GitHub about your token.</li>
+</ul>
+
+<h3>What's kept on your computer</h3>
+<ul>
+  <li>The service, models and addresses you chose; counts of what each request used, never what it said; and your recent Help questions for 90 days, never the answers. Explanations aren't saved.</li>
+  <li>The service's API key or token is kept in the macOS Keychain or Windows Credential Manager, never in a file, and is sent only to the server it was saved for.</li>
+</ul>
+
+<h3>What the service does with it</h3>
+<p>Your request is handled under the service's own terms, or your organization's agreement with it, not this policy. Check that your company allows sending this kind of information there. With a model server on your computer, the text stays on your computer unless that server sends it on (some can, such as Ollama's cloud models).</p>
+<p>zPolicy Wizard never uses your data to train AI. With Anthropic, OpenAI or Azure OpenAI, each provider's API terms say your data isn't used to train their models unless your organization opts in (<a href="https://www.anthropic.com/legal/commercial-terms">Anthropic</a>, <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI</a>, <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy">Azure OpenAI</a>). With GitHub Copilot it depends on your plan: GitHub doesn't train on Copilot Business or Enterprise data, but on other plans it may unless you turn that off (<a href="https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies">GitHub's settings</a>). A server you name follows its operator's terms.</p>
+
+<h3>Reporting what the AI wrote</h3>
+<p><strong>Report AI Content…</strong> under every AI answer opens an email to us in your own mail app. It holds only a subject naming the app's version and your computer's operating system, and a line asking what you'd like to report: nothing from the answer, the request or your tenant. You add what you'd like to report and choose whether to send it. We read reports and use them to improve the app, for example by changing the instructions it gives the AI. The AI service is the one you chose, under your own account or your organization's, so report a problem with what it wrote to that service as well.</p>
+
+<h3>GitHub Copilot (Windows only)</h3>
+<ul>
+  <li>Requests go to GitHub Copilot under your GitHub account, and that account's data settings apply (<a href="https://github.com/settings/copilot">github.com/settings/copilot</a>). Each request counts against your Copilot allowance.</li>
+  <li>zPolicy Wizard includes GitHub's own runtime, unchanged, and starts it on your PC for each request. GitHub's runtime, not zPolicy Wizard, makes the connections that carry the request. The app gives the model no tools, and gives the runtime an empty folder of its own, removed after the request.</li>
+  <li>While GitHub Copilot is the service you chose, GitHub's runtime sends GitHub an ID for this PC, and it may answer your network proxy's sign-in. To stop both, choose another service.</li>
 </ul>
 
 <h2>Other connections, only when you use the feature</h2>
@@ -36,12 +72,13 @@
   <li><strong>PAC Analyzer:</strong> downloads a PAC file from a URL you give. With DNS lookups on, the host names the file asks about go to your computer's DNS server.</li>
   <li><strong>Policy Simulator:</strong> may run DNS lookups (your system's DNS, or the public resolvers 8.8.8.8 and 1.1.1.1), read Microsoft's Office 365 endpoint list, and read <code>ip.zscaler.com</code> to see whether this computer's traffic goes through Zscaler.</li>
   <li><strong>Packet Capture Analyzer:</strong> downloads Zscaler's published IP ranges from <code>config.zscaler.com</code>.</li>
+  <li><strong>AI assistance:</strong> the service you chose, as above.</li>
   <li><strong>Updates on the Mac:</strong> the app checks this site's signed update feed once a day and asks before installing; the check sends only the request for the feed. On Windows, the Microsoft Store handles updates.</li>
 </ul>
-<p>None of these carry your credentials or your tenant's data.</p>
+<p>Apart from AI requests you send, none of these carry your credentials or your tenant's data.</p>
 
 <h2>Files you open</h2>
-<p>Logs, packet captures, PAC files and other files you open in zPolicy Wizard are read on your computer and not sent anywhere.</p>
+<p>Logs, packet captures, PAC files and other files you open in zPolicy Wizard are read on your computer. They're not sent anywhere, unless you ask an AI service to explain what the app found in them and press Send (above).</p>
 
 <h2>Children</h2>
 <p>zPolicy Wizard is a tool for Zscaler administrators and isn't made for children.</p>
