@@ -5,6 +5,23 @@
     <link>https://github.com/ajawzero/zpolicy-wizard-updates</link>
     <description>Updates for zPolicy Wizard on the Mac. Not an official Zscaler tool.</description>
     <item>
+      <title>zPolicy Wizard 4.1 (build 3)</title>
+      <description>What's new in 4.1
+
+- Optional AI help with your own AI service (Settings &gt; AI): Explain on dry runs, Config Drift, Simulator results, the troubleshooting tools and Tenant Analyzer findings, and a Help search. Each explanation is shown before it's sent, with credentials taken out and tenant names replaced; nothing goes until you press Send.
+- Endpoint AI Security: Overview, an Audit-only Baseline and Enforce (both with Undo), and Event Explorer. Also in POV Start, Active POVs and Config Drift.
+- Tenant Analyzer: read-only best-practice checks with a Secure Score kept run by run, findings you can accept with a reason, and Fix with the Wizard. Endpoint AI Security's checks are a section of the same page.
+- Connect Another keeps a second tenant connected; each module has its own colour.
+
+Fixed and hardened
+- Two security and stability sweeps, and stricter credential scrubbing wherever text can reach an AI service.
+- Packet Capture Analyzer no longer waits long when Zscaler's IP lists don't answer.
+
+Not an official Zscaler tool.</description>
+      <pubDate>Tue, 01 Dec 2026 22:52:42 GMT</pubDate>
+      <enclosure url="https://github.com/ajawzero/zpolicy-wizard-updates/releases/download/v4.1.3/zPolicy-Wizard-4.1.3.dmg" sparkle:version="4.1.3" sparkle:shortVersionString="4.1" sparkle:os="macos" length="115073939" type="application/octet-stream" sparkle:signature="YLxbw4v6D6NcpC/DNmjBxfG+7GfqlmfQCOsSox5fvvswYoWc2/eOs6UqgylczcZ1lvDgUgYr0czfzMtIzj6+Cw==" />
+    </item>
+    <item>
       <title>zPolicy Wizard 4.0 (build 1)</title>
       <pubDate>Fri, 27 Nov 2026 05:39:05 GMT</pubDate>
       <enclosure url="https://github.com/ajawzero/zpolicy-wizard-updates/releases/download/v4.0.1/zPolicy-Wizard-4.0.1.dmg" sparkle:version="4.0.1" sparkle:shortVersionString="4.0" sparkle:os="macos" length="100977627" type="application/octet-stream" sparkle:signature="0yj5SIq8d+36DAKlY7f9sym1VUraK8GVD4l6cJhjfRSIUKn7wfaqrY9zmRXRzATS+d8JUkRkqLcdK13gev+0Dw==" />
