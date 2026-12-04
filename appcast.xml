@@ -3,7 +3,44 @@
   <channel>
     <title>zPolicy Wizard</title>
     <link>https://github.com/ajawzero/zpolicy-wizard-updates</link>
-    <description>Updates for zPolicy Wizard on the Mac. Not an official Zscaler tool.</description>
+    <description>Updates for zPolicy Wizard on the Mac and Linux. Not an official Zscaler tool.</description>
+    <item>
+      <title>zPolicy Wizard 4.2 (build 6) for Mac</title>
+      <description>What's new in 4.2
+
+- Block a Destination: enter a site once and block it in URL Filtering, Firewall, DNS Control, SSL Inspection and Cloud App Control, above what lets it through today, with one Undo.
+- Client Connector app profiles for iOS, Android and Linux, alongside Windows and macOS.
+- ZDX Standard POV: three monitored paths (through ZIA, bypassing ZIA, through Private Access), with Suggest from the Tenant.
+- Drop QUIC: the ZIA wizard blocks QUIC whenever SSL Inspection is in a run, so inspection sees the traffic, and reuses a rule that already does.
+- Private Access dry runs show the tenant's application limit and warn before a plan goes past it.
+- Config Drift and Tenant Analyzer keep their saved reads and runs: compare and export after a restart.
+- Tenant Analyzer: three more Private Access checks (broad access to everything, hidden access rules, broad server groups).
+- Active POVs: Export Status… writes a POV's criteria, posture and coverage as CSV or Markdown.
+- Config Drift's changes and audit lines in easy-to-read columns.
+- A local diagnostic log (never sent; Save Diagnostics in Settings), and Report a Bug or Request a Feature by email.
+- Endpoint AI: block tiers (Critical only, Standard, Maximum) that block the riskiest patterns and audit the rest, an Identity policy, and a Shadow IT policy on every tier (six policies in all).
+- Config Drift reads Digital Experience and AI Guard too.
+- AI Guard makes its own SSL Inspection rule for the AI apps when the tenant has no Inspect All rule.
+- Check for Drift on the ZDX, Client Connector, AI Guard and Endpoint AI run cards.
+- Copy JSON on Private Access Manage, AI Guard and Endpoint AI, with secrets hidden.
+- Explain this plan on the AI Guard and Endpoint AI dry runs.
+- Fix with the Wizard for Tenant Analyzer's Endpoint AI, ZDX and AI Guard findings.
+- Config Drift says who a rule applies to and, for Endpoint AI, who changed it.
+- Block a Destination: one Name box names the rules ZPW-Block-&lt;area&gt;-&lt;name&gt;.
+- The app says "zPolicy Wizard" in everything it sends and writes.
+
+Fixed and hardened
+- Saving is safer: a save stopped part way leaves the earlier file whole.
+- Config Drift's "Who changed it" follows ZIA's January 2026 audit log change.
+- Drop-downs keep what you pick (Tenant Analyzer's filters and others).
+- Endpoint AI dry runs' Show body hides credentials.
+- A picked user whose name ZIA hides now passes the dry run's scope check.
+- Block a Destination: Look Up in ZIA no longer makes the result flicker.
+
+Not an official Zscaler tool.</description>
+      <pubDate>Fri, 04 Dec 2026 21:40:52 GMT</pubDate>
+      <enclosure url="https://github.com/ajawzero/zpolicy-wizard-updates/releases/download/v4.2.6/zPolicy-Wizard-4.2.6.dmg" sparkle:version="4.2.6" sparkle:shortVersionString="4.2" sparkle:os="macos" length="115810379" type="application/octet-stream" sparkle:signature="omktyGpMXYOXkI3BjzobM+WpFPHplql/2bJ3lxUNx2aHgSYTC3qJMdOkyq9rNtQufRlnigfy8pO/Fi6KtarmDA==" />
+    </item>
     <item>
       <title>zPolicy Wizard 4.1 (build 3)</title>
       <description>What's new in 4.1
